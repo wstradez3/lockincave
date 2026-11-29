@@ -40,7 +40,7 @@
     <div class="card">
       <div class="check" id="check">
         <label><input type="checkbox" data-k="level" data-req="1"><span><b>At a key level</b><span class="req">Required</span><small>Daily open, PDH/PDL, weekly open, Monday high/low, NYSE open, session high/low.</small></span></label>
-        <label><input type="checkbox" data-k="sweep"><span><b>Liquidity sweep, fakeout or momentum</b><small>Price ran the level and took the stops, or kept failing to push through it.</small></span></label>
+        <label><input type="checkbox" data-k="sweep" data-req="1"><span><b>Liquidity taken</b><span class="req">Required</span><small>Price swept an obvious pool first: equal highs/lows, a session high/low, or the edge of a supply/demand zone. No liquidity taken, no trade.</small></span></label>
         <label><input type="checkbox" data-k="reclaim"><span><b>Reclaim with a close</b><small>A 5m or 15m candle closed back on the other side, ideally engulfing.</small></span></label>
         <label><input type="checkbox" data-k="imb"><span><b>Imbalance or inversion after the trigger</b><small>A clean gap left behind, or a gap that flipped against the sweep.</small></span></label>
         <label><input type="checkbox" data-k="bias"><span><b>15m bias aligned</b><small>The trade goes with the 15-minute structure, not against it.</small></span></label>
@@ -74,6 +74,12 @@
         <img src="assets/library/day-low-sweep-15m.png" alt="BTC 15-minute chart: price sweeps below the day low at 60,462 into the bounce zone near 60,000, reclaims the day low, and the long runs to target above 61,400" loading="lazy">
         <p>Price runs just past a level, takes the stops behind it, then snaps back. The traders who chased the breakout are now trapped, and their exits fuel the move the other way.</p>
         <p class="muted">Above: price sweeps below the day low (60,462) into the bounce zone, reclaims it, and the long runs to target.</p>
+      </article>
+      <article class="card">
+        <div class="tag">The trap</div>
+        <h3>Equal highs and equal lows</h3>
+        <p>When price makes two or more highs (or lows) at the same price, everyone puts their stops just beyond them. That's a pool of liquidity sitting in one obvious place. Price loves to take it before turning.</p>
+        <p class="muted">My best trades this week all started with this: equal lows swept on the 1-minute, then the reclaim. My losers didn't have it.</p>
       </article>
       <article class="card">
         <div class="tag">The trap</div>
@@ -121,13 +127,14 @@
       <div class="card">
         <h3>My rules</h3>
         <ul class="list">
+          <li><b>No liquidity taken, no trade.</b> The sweep comes first, then the entry.</li>
           <li><b>One setup a day.</b> Written before the session.</li>
           <li><b>One attempt per zone.</b> Stopped at a level means it's done for the day.</li>
           <li><b>One direction per day.</b> If the bias is long, only longs, scalps included. It only changes on a 15m close through the flip level.</li>
           <li><b>No shorting a strong up day</b> (or longing a strong down day). Up 2% doesn't mean "too high." Those counter-trend days are the ones that blow my week.</li>
           <li><b>Daily level lost = no longs.</b></li>
           <li><b>1:2 minimum.</b> Counter-trend ideas don't get a lower bar.</li>
-          <li><b>Breakeven only after the 1.5R partial.</b> Never before, never overnight.</li>
+          <li><b>Take the partial at 1.5R, then move to breakeven.</b> Never before, never overnight.</li>
           <li><b>The bias flips only on a 15m close</b> through the flip level.</li>
           <li><b>No rush, no emotion.</b> A trade will always open up.</li>
         </ul>
@@ -162,10 +169,11 @@
     const extras = boxes.filter(b => !b.dataset.req && b.checked).length;
     if (!boxes.some(b => b.checked)) { g.textContent = '—'; g.className = 'g'; m.textContent = 'Tick what you see to grade the setup.'; return; }
     if (!on('level')) { g.textContent = 'SKIP'; g.className = 'g g-skip'; m.textContent = "No key level, no trade. Wait for price to come to one."; return; }
+    if (!on('sweep')) { g.textContent = 'SKIP'; g.className = 'g g-skip'; m.textContent = "No liquidity taken, no trade. Wait for the sweep."; return; }
     if (!on('rr')) { g.textContent = 'SKIP'; g.className = 'g g-skip'; m.textContent = "Under 1:2. Find a better entry or let it go."; return; }
-    if (extras >= 5) { g.textContent = 'A+'; g.className = 'g g-ap'; m.textContent = "This is the one. Full plan, stop set, and hands off."; }
-    else if (extras === 4) { g.textContent = 'A'; g.className = 'g g-a'; m.textContent = "Solid setup. Stick to the plan."; }
-    else if (extras === 3) { g.textContent = 'B'; g.className = 'g g-b'; m.textContent = "Tradeable, but not great. Half size, or wait for one more confirmation."; }
+    if (extras >= 4) { g.textContent = 'A+'; g.className = 'g g-ap'; m.textContent = "This is the one. Full plan, stop set, and hands off."; }
+    else if (extras === 3) { g.textContent = 'A'; g.className = 'g g-a'; m.textContent = "Solid setup. Stick to the plan."; }
+    else if (extras === 2) { g.textContent = 'B'; g.className = 'g g-b'; m.textContent = "Tradeable, but not great. Half size, or wait for one more confirmation."; }
     else { g.textContent = 'SKIP'; g.className = 'g g-skip'; m.textContent = "Not enough confluence. That's the trade I take when I'm rushing."; }
   };
   boxes.forEach(b => b.addEventListener('change', grade));
