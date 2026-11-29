@@ -42,6 +42,34 @@
       "result": "win",
       "notes": "A big 5m red candle stopped right at an imbalance zone. On the 1-minute, price swept the lows and reclaimed. Entered on the reclaim, target hit. Prices approximate.",
       "chart": "assets/trades/2026-11-27-btc-long-imbalance-sweep.png"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "long",
+      "setup": "Held Friday's low + higher lows on the lower timeframe",
+      "entry": 59343,
+      "stop": 59125,
+      "exit": 59125,
+      "r": -1.0,
+      "result": "loss",
+      "notes": "Not ideal: no liquidity trap before entry. Price went about +1.6R in my favour first, then came all the way back to the stop. Prices approximate.",
+      "chart": "assets/trades/2026-11-29-btc-long-friday-low.jpg"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "Range top, failed reclaim, 5m double top with imbalance candles",
+      "entry": 59424,
+      "stop": 59669,
+      "exit": 58765,
+      "r": 2.7,
+      "result": "win",
+      "notes": "Price went back to the top of the range it couldn't reclaim the day before, made a double top on the 5-minute and left imbalance candles. With the bearish bias. Target hit. Prices approximate.",
+      "chart": "assets/trades/2026-11-29-btc-short-double-top.jpg"
     }
   ]
 }
