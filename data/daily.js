@@ -1,25 +1,25 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Friday, 27 November 2026",
-  updated: "12:05 Dubai time",
+  date: "Sunday, 29 November 2026",
+  updated: "13:55 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Breakeven too early is still fear. Let the stop and the target make the decision, not the feeling.",
+  mental: "Big closes bring big emotions. Decide your reaction before the candle closes, not after.",
   focus: [
-    { asset: "Bitcoin", bias: "Bullish",
-      read: "BTC broke through 61,200 and is pushing towards the week's highs. The level to test now is the week high at 63,800. Claim above it and close the weekly above, and we're golden.",
-      flip: "Losing 61,200 (old resistance, now support) puts 60,300 back on the table.",
+    { asset: "Bitcoin", bias: "Bearish",
+      read: "Pivotal close coming. Yesterday BTC tried to get back above 59,800 and failed multiple times. Keeping it simple on the low timeframes: 58,800, the low made during Friday's session, is the level to reclaim.",
+      flip: "A reclaim of 58,800 points to a monthly close above 60,000. Break and hold below it, and we go to new lows.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
-    { asset: "Gold", bias: "Bullish",
-      read: "Gold held the 3,426–3,435 zone (low 3,446 on Wednesday) and bounced to around 3,650. It just needs to keep holding 3,500. There's no clear level above yet, so let it build.",
-      flip: "Losing 3,500 cancels the bounce. Macro is still a headwind: hot PCE and a Fed hike priced for December.",
+    { asset: "Gold", bias: "Update coming",
+      read: "Fresh gold read coming. Friday's read: bullish while it holds 3,500.",
+      flip: "Friday's levels: 3,742 above, 3,500 must hold.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
     "Bitcoin": [
-      { level: "Week high (news candle high)", price: 63800, role: "Resistance", note: "The level to test. Claim it and close the weekly above = golden." },
-      { level: "Old resistance, now support", price: 61200, role: "Bias line", note: "Must hold for the push to the week high." },
-      { level: "Weekly open", price: 60300, role: "Support", note: "Next support if 61,200 goes." },
-      { level: "58K reclaim", price: 58000, role: "Support", note: "Reclaimed with a huge reaction." }
+      { level: "Monthly close target", price: 60000, role: "Resistance", note: "A reclaim of 58,800 points to a monthly close above here." },
+      { level: "Failed high (Saturday)", price: 59800, role: "Resistance", note: "Price tried to get above it multiple times and failed." },
+      { level: "Friday session low", price: 58800, role: "Bias line", note: "Reclaim = bullish close. Break and hold below = new lows." },
+      { level: "November low", price: 55800, role: "Target", note: "New lows below here if 58,800 can't be reclaimed." }
     ],
     "Gold": [
       { level: "Pre-slide level (18 Nov)", price: 3742, role: "Resistance", note: "Reclaiming it would make the bounce real." },
@@ -29,6 +29,7 @@ window.DAILY = {
     ]
   },
   news: [
-    { day: "Fri 27 Nov", time: "22:00", event: "US stock markets close early (day after Thanksgiving)", note: "Thin liquidity. Expect fakeouts." }
+    { day: "Sun 29 Nov", time: "Mon 04:00", event: "BTC weekly candle closes", note: "Sunday midnight UTC." },
+    { day: "Mon 30 Nov", time: "Tue 04:00", event: "BTC monthly candle closes (November)", note: "The big one. Watch where it closes vs 60,000." }
   ]
 };
