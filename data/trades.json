@@ -70,6 +70,20 @@
       "result": "win",
       "notes": "Price went back to the top of the range it couldn't reclaim the day before, made a double top on the 5-minute and left imbalance candles. With the bearish bias. Target hit. Prices approximate.",
       "chart": "assets/trades/2026-11-29-btc-short-double-top.jpg"
+    },
+    {
+      "date": "2026-11-30",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "Fake lower high swept into 5m supply, 1-min entry (with the bearish bias)",
+      "entry": 59451,
+      "stop": null,
+      "exit": null,
+      "r": null,
+      "result": "open",
+      "notes": "Higher timeframe bearish, price bouncing from no man's land. Waited for price to take out the fake lower high and react at supply, then entered on the 1-minute. Target: the low of the current bottom.",
+      "chart": "assets/trades/2026-11-30-btc-short-fake-lower-high.png"
     }
   ]
 }
