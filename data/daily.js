@@ -1,13 +1,13 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Sunday, 29 November 2026",
-  updated: "13:55 Dubai time",
+  date: "Monday, 30 November 2026",
+  updated: "19:00 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Big closes bring big emotions. Decide your reaction before the candle closes, not after.",
+  mental: "The first setup you see is often the trap. Let price take the liquidity first, then act.",
   focus: [
     { asset: "Bitcoin", bias: "Bearish",
-      read: "Pivotal close coming. Yesterday BTC tried to get back above 59,800 and failed multiple times. Keeping it simple on the low timeframes: 58,800, the low made during Friday's session, is the level to reclaim.",
-      flip: "A reclaim of 58,800 points to a monthly close above 60,000. Break and hold below it, and we go to new lows.",
+      read: "The higher timeframe is bearish and price is below all our levels. It's bouncing from no man's land, the middle with no real level. I'm waiting for lower highs into supply to short, not buying the bounce.",
+      flip: "Levels update coming. Monthly close tonight: watch where it closes vs 60,000.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Update coming",
       read: "Fresh gold read coming. Friday's read: bullish while it holds 3,500.",
@@ -29,7 +29,6 @@ window.DAILY = {
     ]
   },
   news: [
-    { day: "Sun 29 Nov", time: "Mon 04:00", event: "BTC weekly candle closes", note: "Sunday midnight UTC." },
     { day: "Mon 30 Nov", time: "Tue 04:00", event: "BTC monthly candle closes (November)", note: "The big one. Watch where it closes vs 60,000." }
   ]
 };
