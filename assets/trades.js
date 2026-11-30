@@ -8,12 +8,13 @@ window.renderTrades = async function (type) {
   if (noteEl && data.note && type === "scalp") { noteEl.textContent = data.note; noteEl.hidden = false; }
   const closed = all.filter(t => t.result !== "open");
   const wins = closed.filter(t => t.result === "win").length;
-  const totalR = closed.reduce((s, t) => s + (Number(t.r) || 0), 0);
+  const totalR = closed.reduce((s, t) => s + (t.r == null ? 0 : Number(t.r) || 0), 0);
+  const rCount = closed.filter(t => t.r != null).length;
   const stats = [
     ["Trades logged", all.length],
     ["Win rate", closed.length ? Math.round(wins / closed.length * 100) + "%" : "—"],
     ["Total R", closed.length ? (totalR > 0 ? "+" : "") + totalR.toFixed(1) + "R" : "—"],
-    ["Avg R per trade", closed.length ? (totalR / closed.length).toFixed(2) + "R" : "—"]
+    ["Avg R per trade", rCount ? (totalR / rCount).toFixed(2) + "R" : "—"]
   ];
   statsEl.replaceChildren(...stats.map(([l, v]) => {
     const d = document.createElement("div"); d.className = "stat";
@@ -27,7 +28,7 @@ window.renderTrades = async function (type) {
     const tr = document.createElement("tr");
     const cell = (txt, cls) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = txt; return td; };
     const res = t.result === "win" ? "Win" : t.result === "loss" ? "Loss" : t.result === "be" ? "Breakeven" : "Open";
-    const rTxt = t.result === "open" ? "—" : ((Number(t.r) > 0 ? "+" : "") + Number(t.r).toFixed(1) + "R");
+    const rTxt = (t.result === "open" || t.r == null) ? "—" : ((Number(t.r) > 0 ? "+" : "") + Number(t.r).toFixed(1) + "R");
     const setup = document.createElement("td");
     const s1 = document.createElement("div"); s1.textContent = t.setup || "";
     setup.append(s1);
