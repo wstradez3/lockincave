@@ -9,9 +9,9 @@ window.DAILY = {
       read: "Huge move to the upside on the first day of the month, straight into the range high at 61,000, which is also Monday's high with a lot of liquidity above it. Price deviated above it and is now losing it. Losing this range high means the pump was just a pump to dump. Watching closely.",
       flip: "A clean reclaim and hold back above 61,000 cancels the pump-to-dump idea.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
-    { asset: "Gold", bias: "Bearish below 3,670",
-      read: "As long as gold can't clear above the 3,663–3,670 area, it's a sell area for me.",
-      flip: "A clean break and hold above 3,670 cancels the sell idea.",
+    { asset: "Gold", bias: "Bearish below 3,700",
+      read: "As long as gold can't clear above 3,700, it's a sell area for me.",
+      flip: "A clean break and hold above 3,700 cancels the sell idea.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
@@ -20,7 +20,7 @@ window.DAILY = {
       { level: "Round number", price: 60000, role: "Support", note: "First big level below." }
     ],
     "Gold": [
-      { level: "Sell area (3,663–3,670)", price: 3670, role: "Resistance", note: "Can't clear above = sell area." },
+      { level: "Sell area", price: 3700, role: "Resistance", note: "Can't clear above 3,700 = sell area." },
       { level: "Weekly low (made Monday)", price: 3590, role: "Target", note: "Support target." }
     ]
   },
