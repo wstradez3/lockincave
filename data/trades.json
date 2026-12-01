@@ -84,6 +84,30 @@
       "result": "win",
       "notes": "Higher timeframe bearish, price bouncing from no man's land. Waited for price to take out the fake lower high and react at supply, then entered on the 1-minute. Target: the low of the current bottom. Closed in profit. R to be confirmed.",
       "chart": "assets/trades/2026-11-30-btc-short-fake-lower-high.png"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "1st",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "Range high, early short before the deviation",
+      "r": -1.0,
+      "result": "loss",
+      "notes": "BTC ran up about 3% on the day into the range high. Shorted on the 1-minute before price had deviated above the range. Stopped out.",
+      "chart": "assets/trades/2026-12-01-btc-shorts-range-high-deviation.png"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "2nd",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "Deviation above the range high, back below, 1-min entry",
+      "r": 1.7,
+      "result": "win",
+      "notes": "Price deviated above the range high (liquidity taken), then broke back below. Entered on the 1-minute. Note to self: let winners run.",
+      "chart": "assets/trades/2026-12-01-btc-shorts-range-high-deviation.png"
     }
   ]
 }
