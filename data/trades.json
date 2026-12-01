@@ -80,9 +80,9 @@
       "entry": 59451,
       "stop": null,
       "exit": null,
-      "r": null,
+      "r": 2.0,
       "result": "win",
-      "notes": "Higher timeframe bearish, price bouncing from no man's land. Waited for price to take out the fake lower high and react at supply, then entered on the 1-minute. Target: the low of the current bottom. Closed in profit. R to be confirmed.",
+      "notes": "Higher timeframe bearish, price bouncing from no man's land. Waited for price to take out the fake lower high and react at supply, then entered on the 1-minute. Target: the low of the current bottom. Closed in profit.",
       "chart": "assets/trades/2026-11-30-btc-short-fake-lower-high.png"
     },
     {
