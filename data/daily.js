@@ -10,7 +10,7 @@ window.DAILY = {
       flip: "A clean reclaim and hold back above 61,000 cancels the pump-to-dump idea.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Bearish below 3,700",
-      read: "As long as gold can't clear above 3,700, it's a sell area for me.",
+      read: "Gold is back inside the sell area and supply (3,670–3,700). As long as it can't clear above 3,700, it's a sell area for me. Targets: 3,586, then 3,507.",
       flip: "A clean break and hold above 3,700 cancels the sell idea.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
@@ -20,8 +20,9 @@ window.DAILY = {
       { level: "Round number", price: 60000, role: "Support", note: "First big level below." }
     ],
     "Gold": [
-      { level: "Sell area", price: 3700, role: "Resistance", note: "Can't clear above 3,700 = sell area." },
-      { level: "Weekly low (made Monday)", price: 3590, role: "Target", note: "Support target." }
+      { level: "Sell area + supply (3,670–3,700)", price: 3700, role: "Resistance", note: "Can't clear above 3,700 = sell area." },
+      { level: "First area of support (weekly low)", price: 3586, role: "Target", note: "First target." },
+      { level: "Second support target", price: 3507, role: "Target", note: "Second target." }
     ]
   },
   news: [
