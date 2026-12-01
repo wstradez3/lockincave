@@ -1,34 +1,30 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Monday, 30 November 2026",
-  updated: "19:00 Dubai time",
+  date: "Tuesday, 1 December 2026",
+  updated: "17:45 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "The first setup you see is often the trap. Let price take the liquidity first, then act.",
+  mental: "Context decides. The same short is A+ at a key level with liquidity above it, and a gamble in no man's land.",
   focus: [
-    { asset: "Bitcoin", bias: "Bearish",
-      read: "The higher timeframe is bearish and price is below all our levels. It's bouncing from no man's land, the middle with no real level. I'm waiting for lower highs into supply to short, not buying the bounce.",
-      flip: "Levels update coming. Monthly close tonight: watch where it closes vs 60,000.",
+    { asset: "Bitcoin", bias: "Bearish below 61,000",
+      read: "Huge move to the upside on the first day of the month, straight into the range high at 61,000, which is also Monday's high with a lot of liquidity above it. Price deviated above it and is now losing it. Losing this range high means the pump was just a pump to dump. Watching closely.",
+      flip: "A clean reclaim and hold back above 61,000 cancels the pump-to-dump idea.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
-    { asset: "Gold", bias: "Update coming",
-      read: "Fresh gold read coming. Friday's read: bullish while it holds 3,500.",
-      flip: "Friday's levels: 3,742 above, 3,500 must hold.",
+    { asset: "Gold", bias: "Bearish below 3,670",
+      read: "As long as gold can't clear above the 3,663–3,670 area, it's a sell area for me.",
+      flip: "A clean break and hold above 3,670 cancels the sell idea.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
     "Bitcoin": [
-      { level: "Monthly close target", price: 60000, role: "Resistance", note: "A reclaim of 58,800 points to a monthly close above here." },
-      { level: "Failed high (Saturday)", price: 59800, role: "Resistance", note: "Price tried to get above it multiple times and failed." },
-      { level: "Friday session low", price: 58800, role: "Bias line", note: "Reclaim = bullish close. Break and hold below = new lows." },
-      { level: "November low", price: 55800, role: "Target", note: "New lows below here if 58,800 can't be reclaimed." }
+      { level: "Range high = Monday high", price: 61000, role: "Bias line", note: "Key level. Lost = pump to dump. Lots of liquidity sat above it." },
+      { level: "Round number", price: 60000, role: "Support", note: "First big level below." }
     ],
     "Gold": [
-      { level: "Pre-slide level (18 Nov)", price: 3742, role: "Resistance", note: "Reclaiming it would make the bounce real." },
-      { level: "Thursday's close", price: 3567, role: "Support", note: "First support under price." },
-      { level: "Hold level", price: 3500, role: "Bias line", note: "Gold just needs to keep holding this." },
-      { level: "Wednesday's low", price: 3446, role: "Support", note: "15-month low. Held the 3,426–3,435 zone." }
+      { level: "Sell area (3,663–3,670)", price: 3670, role: "Resistance", note: "Can't clear above = sell area." },
+      { level: "Weekly low (made Monday)", price: 3590, role: "Target", note: "Support target." }
     ]
   },
   news: [
-    { day: "Mon 30 Nov", time: "Tue 04:00", event: "BTC monthly candle closes (November)", note: "The big one. Watch where it closes vs 60,000." }
+    { day: "Tue 1 Dec", time: "19:00", event: "US ISM Manufacturing PMI (usual schedule)", note: "Confirm on Forex Factory." }
   ]
 };
