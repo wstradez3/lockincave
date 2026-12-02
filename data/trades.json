@@ -108,6 +108,30 @@
       "result": "win",
       "notes": "Price deviated above the range high (liquidity taken), then broke back below. Entered on the 1-minute. Note to self: let winners run.",
       "chart": "assets/trades/2026-12-01-btc-shorts-range-high-deviation.png"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "1st",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "long",
+      "setup": "Long from compression on the 1-minute",
+      "r": -1.0,
+      "result": "loss",
+      "notes": "Price was in compression mode near the double bottom. Entered on the 1-minute. Not bad, but not ideal: no clear liquidity taken first.",
+      "chart": "assets/trades/2026-12-02-btc-long-compression.png"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "2nd",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "Fake pump, lower high, break below the weekly open",
+      "r": 2.0,
+      "result": "win",
+      "notes": "Morning pump couldn't hold and came all the way back down. Waited for the lower high; as soon as price broke below the weekly open (59,981) I shorted. Target: a break of the day's lows.",
+      "chart": "assets/trades/2026-12-02-btc-short-lower-high.png"
     }
   ]
 }
