@@ -142,7 +142,7 @@
       "setup": "London high liquidity grab and rejection (NY session)",
       "r": 0.8,
       "result": "win",
-      "notes": "During NYSE, price consolidated and made a new low but couldn't go lower, and the push up was weak. Read it as a liquidity grab: price ran the London high, grabbed it and rejected. A weak high.",
+      "notes": "During NYSE, price consolidated and made a new low but couldn't go lower, and the push up was weak. Read it as a liquidity grab: price ran the London high, grabbed it and rejected. A weak high. Exited early at 0.8R instead of holding to target.",
       "chart": "assets/trades/2026-12-02-btc-short-london-high-grab.png"
     }
   ]
