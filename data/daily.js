@@ -1,23 +1,24 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Tuesday, 1 December 2026",
-  updated: "17:45 Dubai time",
+  date: "Wednesday, 2 December 2026",
+  updated: "15:55 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Context decides. The same short is A+ at a key level with liquidity above it, and a gamble in no man's land.",
+  mental: "Let the candle close before you decide. A wick tells a different story than a body.",
   focus: [
-    { asset: "Bitcoin", bias: "Bearish below 61,000",
-      read: "Huge move to the upside on the first day of the month, straight into the range high at 61,000, which is also Monday's high with a lot of liquidity above it. Price deviated above it and is now losing it. Losing this range high means the pump was just a pump to dump. Watching closely.",
-      flip: "A clean reclaim and hold back above 61,000 cancels the pump-to-dump idea.",
+    { asset: "Bitcoin", bias: "Possible bottom",
+      read: "There's a chance we've set the bottom for the day: a double bottom on the 30-minute. Now I'm waiting for the reaction at the weekly open (59,981). Strong hourly body closes above it suggest a bottom.",
+      flip: "Wick-type closes at the weekly open suggest a lower high instead, and more downside.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
-    { asset: "Gold", bias: "Bearish below 3,700",
-      read: "Gold is back inside the sell area and supply (3,670–3,700). As long as it can't clear above 3,700, it's a sell area for me. Targets: 3,586, then 3,507.",
-      flip: "A clean break and hold above 3,700 cancels the sell idea.",
+    { asset: "Gold", bias: "Update coming",
+      read: "Fresh gold read coming. Yesterday: a sell area below 3,700, targets 3,586 and 3,507.",
+      flip: "Yesterday's levels below still apply until updated.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
     "Bitcoin": [
-      { level: "Range high = Monday high", price: 61000, role: "Bias line", note: "Key level. Lost = pump to dump. Lots of liquidity sat above it." },
-      { level: "Round number", price: 60000, role: "Support", note: "First big level below." }
+      { level: "Range high (yesterday)", price: 61000, role: "Resistance", note: "Pump-to-dump level from yesterday." },
+      { level: "Weekly open", price: 59981, role: "Bias line", note: "Strong hourly body closes above = bottom. Wicks = lower high." },
+      { level: "Double bottom (30m)", price: 59800, role: "Support", note: "Possible bottom for the day. Approximate." }
     ],
     "Gold": [
       { level: "Sell area + supply (3,670–3,700)", price: 3700, role: "Resistance", note: "Can't clear above 3,700 = sell area." },
@@ -26,6 +27,6 @@ window.DAILY = {
     ]
   },
   news: [
-    { day: "Tue 1 Dec", time: "19:00", event: "US ISM Manufacturing PMI (usual schedule)", note: "Confirm on Forex Factory." }
+    { day: "Wed 2 Dec", time: "", event: "Check Forex Factory for today's red-folder events", note: "" }
   ]
 };
