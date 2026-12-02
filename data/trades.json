@@ -132,6 +132,18 @@
       "result": "win",
       "notes": "Morning pump couldn't hold and came all the way back down. Waited for the lower high; as soon as price broke below the weekly open (59,981) I shorted. Target: a break of the day's lows.",
       "chart": "assets/trades/2026-12-02-btc-short-lower-high.png"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "3rd",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "short",
+      "setup": "London high liquidity grab and rejection (NY session)",
+      "r": 0.8,
+      "result": "win",
+      "notes": "During NYSE, price consolidated and made a new low but couldn't go lower, and the push up was weak. Read it as a liquidity grab: price ran the London high, grabbed it and rejected. A weak high.",
+      "chart": "assets/trades/2026-12-02-btc-short-london-high-grab.png"
     }
   ]
 }
