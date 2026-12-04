@@ -197,6 +197,19 @@
       "result": "loss",
       "notes": "Price ripped through the stop.",
       "chart": "assets/trades/2026-12-03-btc-short-stopped.png"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "scalp",
+      "asset": "BTC",
+      "direction": "long",
+      "setup": "1-min imbalance swept, then long aligned with the 5m",
+      "entry": 50696,
+      "stop": 50312,
+      "r": 2.0,
+      "result": "win",
+      "notes": "Three very strong push-up candles on the 1-minute left an imbalance. Price came back and swept it, then went long, in line with the 5-minute.",
+      "chart": "assets/trades/2026-12-04-btc-long-imbalance-sweep.png"
     }
   ]
 }
