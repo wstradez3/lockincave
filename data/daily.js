@@ -1,32 +1,33 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Wednesday, 2 December 2026",
-  updated: "15:55 Dubai time",
+  date: "Tuesday, 8 December 2026",
+  updated: "21:05 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Let the candle close before you decide. A wick tells a different story than a body.",
+  mental: "Know when to be aggressive and when to sit on the sidelines. No levels, no trade. The market will always be there.",
   focus: [
-    { asset: "Bitcoin", bias: "Possible bottom",
-      read: "There's a chance we've set the bottom for the day: a double bottom on the 30-minute. Now I'm waiting for the reaction at the weekly open (59,981). Strong hourly body closes above it suggest a bottom.",
-      flip: "Wick-type closes at the weekly open suggest a lower high instead, and more downside.",
+    { asset: "Bitcoin", bias: "Bearish",
+      read: "Choppy consolidation over the last few hours, buyers still look weak. Liquidity is sitting above 48,500. The play into FOMC: price pushes into 48,500, grabs that liquidity and rejects. Rejection there = scaling into shorts, adding at 49,000. Target near 42,000.",
+      flip: "Invalidation: a 4H hold above 48,500. A spike above that rejects is still fine. A 4H close that holds above is not.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Update coming",
-      read: "Fresh gold read coming. Yesterday: a sell area below 3,700, targets 3,586 and 3,507.",
-      flip: "Yesterday's levels below still apply until updated.",
+      read: "No fresh gold read yet this week. The levels below are from last week (1 Dec).",
+      flip: "Treat last week's levels as reference only until updated.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
     "Bitcoin": [
-      { level: "Range high (yesterday)", price: 61000, role: "Resistance", note: "Pump-to-dump level from yesterday." },
-      { level: "Weekly open", price: 59981, role: "Bias line", note: "Strong hourly body closes above = bottom. Wicks = lower high." },
-      { level: "Double bottom (30m)", price: 59800, role: "Support", note: "Possible bottom for the day. Approximate." }
+      { level: "Add area", price: 49000, role: "Resistance", note: "Adding to shorts here, on a spike above 48,500." },
+      { level: "Liquidity + first rejection area", price: 48500, role: "Bias line", note: "Liquidity sits above. 4H hold above = idea invalid." },
+      { level: "Target", price: 42000, role: "Target", note: "Take profit area." }
     ],
     "Gold": [
-      { level: "Sell area + supply (3,670–3,700)", price: 3700, role: "Resistance", note: "Can't clear above 3,700 = sell area." },
-      { level: "First area of support (weekly low)", price: 3586, role: "Target", note: "First target." },
-      { level: "Second support target", price: 3507, role: "Target", note: "Second target." }
+      { level: "Sell area + supply (3,670–3,700), from 1 Dec", price: 3700, role: "Resistance", note: "Last week's level." },
+      { level: "First support (weekly low), from 1 Dec", price: 3586, role: "Target", note: "Last week's level." },
+      { level: "Second support, from 1 Dec", price: 3507, role: "Target", note: "Last week's level." }
     ]
   },
   news: [
-    { day: "Wed 2 Dec", time: "", event: "Check Forex Factory for today's red-folder events", note: "" }
+    { day: "Wed 9 Dec", time: "23:00", event: "FOMC rate decision", note: "Volatility. Expect wicks through levels." },
+    { day: "Wed 9 Dec", time: "23:30", event: "Fed press conference (Powell)", note: "" }
   ]
 };
