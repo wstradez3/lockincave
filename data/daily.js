@@ -10,8 +10,8 @@ window.DAILY = {
       flip: "Invalidation: a 4H hold above 48,500. A spike above that rejects is still fine. A 4H close that holds above is not.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Update coming",
-      read: "No fresh gold read yet this week. The levels below are from last week (1 Dec).",
-      flip: "Treat last week's levels as reference only until updated.",
+      read: "No fresh gold read yet this week. Note: price is back above 3,700, so last week's sell-below-3,700 idea is no longer valid.",
+      flip: "Fresh levels coming. Don't trade last week's levels.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
@@ -21,7 +21,7 @@ window.DAILY = {
       { level: "Target", price: 42000, role: "Target", note: "Take profit area." }
     ],
     "Gold": [
-      { level: "Sell area + supply (3,670–3,700), from 1 Dec", price: 3700, role: "Resistance", note: "Last week's level." },
+      { level: "Old sell area (3,670–3,700), reclaimed", price: 3700, role: "Bias line", note: "Price is back above. Last week's short idea is invalid." },
       { level: "First support (weekly low), from 1 Dec", price: 3586, role: "Target", note: "Last week's level." },
       { level: "Second support, from 1 Dec", price: 3507, role: "Target", note: "Last week's level." }
     ]
