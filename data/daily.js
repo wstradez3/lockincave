@@ -27,7 +27,8 @@ window.DAILY = {
     ]
   },
   news: [
-    { day: "Wed 9 Dec", time: "23:00", event: "FOMC rate decision", note: "Volatility. Expect wicks through levels." },
-    { day: "Wed 9 Dec", time: "23:30", event: "Fed press conference (Powell)", note: "" }
+    { day: "Wed 9 Dec", time: "18:45", event: "Bank of Canada rate decision", note: "Expected: hike to 2.75%." },
+    { day: "Wed 9 Dec", time: "23:00", event: "FOMC rate decision + dot plot", note: "~95% priced for a 25bp hike to 4.00–4.25%. The dot plot is the real event." },
+    { day: "Wed 9 Dec", time: "23:30", event: "Fed press conference (Warsh)", note: "Volatility. Expect wicks through levels." }
   ]
 };
