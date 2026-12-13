@@ -1,34 +1,35 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Wednesday, 9 December 2026",
-  updated: "09:45 Dubai time",
+  date: "Sunday, 13 December 2026 · Weekly report",
+  updated: "17:20 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "FOMC day. Let the release candle print first. The first move is often the fake one.",
+  mental: "Play the range, not the middle. Let the hourly close decide, not your bias.",
   focus: [
-    { asset: "Bitcoin", bias: "Bearish",
-      read: "Choppy consolidation over the last few hours, buyers still look weak. Liquidity is sitting above 48,500. The play into FOMC: price pushes into 48,500, grabs that liquidity and rejects. Rejection there = scaling into shorts, adding at 49,000. Target near 42,000.",
-      flip: "Invalidation: a 4H hold above 48,500. A spike above that rejects is still fine. A 4H close that holds above is not.",
+    { asset: "Bitcoin", bias: "Range · short term short",
+      read: "Range high around 48,700–49,000, range low around 45,800. The move from 49k to 51k+ was a deviation, a fake play, and I expect it to get tagged again. Huge reaction from the 46,000 area on Friday, which marks it as strong support. I expect price to go over 49,000 this week. Short term, I'm in shorts and playing the range.",
+      flip: "Hourly closes back below 49,000 after the push = we break 46,000 and can go to the lowest target around 43,000. If we go to 46,000 first, reclaim and hold before 49k–50k, long is the play.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
-    { asset: "Gold", bias: "Range into FOMC",
-      read: "Calm for two days, but it won't be today: it's FOMC day. Watching where price trades into the release. A pump into the 3,820 area followed by a 15m close back below 3,820 = bearish.",
-      flip: "Bull side: a wick below the support zone (3,748–3,758) that holds and closes back inside = long.",
+    { asset: "Gold", bias: "Bullish above 3,660",
+      read: "Looking more bullish than Bitcoin. The trend line is holding price on the 4H. More likely outcome: price goes up first to 3,900 to build liquidity. A rejection there marks a high at 3,900, under the higher-timeframe resistance.",
+      flip: "A 4H close below 3,660 (the trend line) = price heads to the lows, around 3,505–3,520.",
       chart: "https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" }
   ],
   levels: {
     "Bitcoin": [
-      { level: "Add area", price: 49000, role: "Resistance", note: "Adding to shorts here, on a spike above 48,500." },
-      { level: "Liquidity + first rejection area", price: 48500, role: "Bias line", note: "Liquidity sits above. 4H hold above = idea invalid." },
-      { level: "Target", price: 42000, role: "Target", note: "Take profit area." }
+      { level: "Deviation high", price: 51700, role: "Resistance", note: "The fake move above the range. Expect it to be tagged." },
+      { level: "Range high", price: 48700, role: "Bias line", note: "49k area. Watch hourly closes back below it." },
+      { level: "Support (Friday reaction)", price: 46000, role: "Support", note: "Huge reaction here on Friday. Reclaim + hold = long." },
+      { level: "Range low", price: 45800, role: "Support", note: "Bottom of the range." },
+      { level: "Lowest target", price: 43000, role: "Target", note: "If 46,000 breaks." }
     ],
     "Gold": [
-      { level: "Range high / resistance", price: 3824, role: "Resistance", note: "Pump into here + 15m close back below 3,820 = bearish." },
-      { level: "Mid-range line", price: 3779, role: "Bias line", note: "Price has chopped around this for two days." },
-      { level: "Support zone (3,748–3,758)", price: 3758, role: "Support", note: "Wick below and hold = long." }
+      { level: "Higher-timeframe resistance (3,925–4,000)", price: 3925, role: "Resistance", note: "Upper side resistance." },
+      { level: "Liquidity target", price: 3900, role: "Target", note: "Likely tagged first. Rejection = high marked." },
+      { level: "Trend line (4H)", price: 3660, role: "Bias line", note: "Break and close below = heading to the lows." },
+      { level: "Lows (3,505–3,520)", price: 3520, role: "Target", note: "Target if 3,660 breaks." }
     ]
   },
   news: [
-    { day: "Wed 9 Dec", time: "18:45", event: "Bank of Canada rate decision", note: "Expected: hike to 2.75%." },
-    { day: "Wed 9 Dec", time: "23:00", event: "FOMC rate decision + dot plot", note: "~95% priced for a 25bp hike to 4.00–4.25%. The dot plot is the real event." },
-    { day: "Wed 9 Dec", time: "23:30", event: "Fed press conference (Warsh)", note: "Volatility. Expect wicks through levels." }
+    { day: "This week", time: "", event: "Check Forex Factory for US red-folder events", note: "" }
   ]
 };
