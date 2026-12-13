@@ -15,6 +15,10 @@
   .seg{display:flex;gap:6px}
   .seg button{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:500}
   .seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .side button{font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .side #dLong{color:var(--up);border-color:var(--up)} .side #dShort{color:var(--down);border-color:var(--down)}
+  .side #dLong[aria-pressed="true"]{background:var(--up);color:#fff;border-color:var(--up)}
+  .side #dShort[aria-pressed="true"]{background:var(--down);color:#fff;border-color:var(--down)}
   .row{display:flex;gap:8px;align-items:end}
   .row label{flex:1}
   .mini{font-size:13px;padding:10px 12px;white-space:nowrap}
@@ -41,6 +45,13 @@
           <option value="Other">Other</option>
         </select>
       </label>
+      <div style="display:grid;gap:6px">
+        <span style="font-size:13px;color:var(--muted)">Direction</span>
+        <div class="seg side" role="group" aria-label="Direction">
+          <button type="button" id="dLong" aria-pressed="true">Long</button>
+          <button type="button" id="dShort" aria-pressed="false">Short</button>
+        </div>
+      </div>
       <label>Account size ($)
         <input id="acct" type="number" inputmode="decimal" min="0" step="any" placeholder="10000">
       </label>
@@ -106,12 +117,13 @@
 (function(){
   const $ = id => document.getElementById(id);
   const ids = ["asset","acct","risk","entry","stop","tp"];
-  let mode = "pct";
+  let mode = "pct", side = "long";
   const store = { get(){ try { return JSON.parse(localStorage.getItem("lic-calc") || "{}"); } catch(e){ return {}; } },
                   set(v){ try { localStorage.setItem("lic-calc", JSON.stringify(v)); } catch(e){} } };
   const saved = store.get();
   ids.forEach(id => { if (saved[id] != null && id !== "entry" && id !== "stop" && id !== "tp") $(id).value = saved[id]; });
   if (saved.mode) mode = saved.mode;
+  if (saved.side) side = saved.side;
 
   const money = v => "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const px = (v, a) => v.toLocaleString("en-US", {maximumFractionDigits: a === "BTC" ? 1 : 2});
@@ -124,6 +136,13 @@
     $("risk").placeholder = m === "pct" ? "1" : "100";
     calc();
   }
+  function setSide(d){
+    side = d;
+    $("dLong").setAttribute("aria-pressed", d === "long"); $("dShort").setAttribute("aria-pressed", d === "short");
+    calc();
+  }
+  $("dLong").onclick = () => setSide("long");
+  $("dShort").onclick = () => setSide("short");
   $("mPct").onclick = () => setMode("pct");
   $("mUsd").onclick = () => setMode("usd");
 
@@ -132,14 +151,17 @@
 
   function calc(){
     const v = {}; ids.forEach(id => v[id] = $(id).value);
-    store.set({...v, mode});
+    store.set({...v, mode, side});
     const a = v.asset, acct = +v.acct, r = +v.risk, e = +v.entry, s = +v.stop, t = +v.tp;
     $("out").replaceChildren(); $("rtab").replaceChildren(); $("alerts").replaceChildren();
     $("dir").textContent = "—"; $("dir").className = "dir"; $("size").textContent = "—"; $("sizeSub").textContent = "";
     const riskUsd = mode === "pct" ? acct * r / 100 : r;
     if (!(riskUsd > 0) || !(e > 0) || !(s > 0)) { $("sizeSub").textContent = "Fill in account, risk, entry and stop."; return; }
     if (e === s) { alert("Entry and stop can't be the same price."); return; }
-    const long = s < e, dist = Math.abs(e - s), units = riskUsd / dist, value = units * e;
+    const long = side === "long";
+    $("dir").textContent = long ? "Long" : "Short"; $("dir").className = "dir " + (long ? "up" : "down");
+    if (long ? s >= e : s <= e) { alert("For a " + (long ? "long" : "short") + ", your stop goes " + (long ? "below" : "above") + " your entry."); return; }
+    const dist = Math.abs(e - s), units = riskUsd / dist, value = units * e;
 
     $("dir").textContent = long ? "Long" : "Short"; $("dir").className = "dir " + (long ? "up" : "down");
     if (a === "BTC") { $("size").textContent = units.toFixed(4) + " BTC"; $("sizeSub").textContent = "Position value " + money(value); }
@@ -176,6 +198,7 @@
     else m.textContent = "Couldn't get a live price right now. Type your entry in.";
   };
 
+  $("dLong").setAttribute("aria-pressed", side === "long"); $("dShort").setAttribute("aria-pressed", side === "short");
   setMode(mode);
 })();
 </script>
