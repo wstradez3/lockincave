@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Calculator · The Lock in Cave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+  input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;font-variant-numeric:tabular-nums}
+  input:focus,select:focus{outline:2px solid var(--warn);outline-offset:1px}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:500}
+  .seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .row{display:flex;gap:8px;align-items:end}
+  .row label{flex:1}
+  .mini{font-size:13px;padding:10px 12px;white-space:nowrap}
+  .big{font-family:var(--display);font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+  .out td:first-child{color:var(--muted)}
+  .alert{border-left:3px solid var(--down);padding:6px 0 6px 12px;margin:0}
+  .ok{border-left-color:var(--up)}
+  .dir{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head><body><div class="wrap">
+<nav class="nav" aria-label="Sections"><a href="index.html">Today</a><a href="record.html">Track Record</a><a href="calculator.html" aria-current="page">Risk Calculator</a><a href="mental.html">Mental Room</a><a href="scalping.html">Scalping Lab</a><a href="day-trading.html">Day Trading</a></nav>
+  <header>
+    <div class="kicker">The Lock in Cave</div>
+    <h1>Risk Calculator</h1>
+    <p class="sub">Decide what you're willing to lose first. This tells you the size. Same risk on every trade, no exceptions.</p>
+  </header>
+
+  <section class="card">
+    <div class="form">
+      <label>Market
+        <select id="asset">
+          <option value="BTC">Bitcoin</option>
+          <option value="Gold">Gold (XAUUSD)</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label>Account size ($)
+        <input id="acct" type="number" inputmode="decimal" min="0" step="any" placeholder="10000">
+      </label>
+      <div style="display:grid;gap:6px">
+        <span style="font-size:13px;color:var(--muted)">Risk per trade</span>
+        <div class="seg" role="group" aria-label="Risk type">
+          <button type="button" id="mPct" aria-pressed="true">% of account</button>
+          <button type="button" id="mUsd" aria-pressed="false">Fixed $</button>
+        </div>
+      </div>
+      <label id="riskLbl">Risk (%)
+        <input id="risk" type="number" inputmode="decimal" min="0" step="any" placeholder="1">
+      </label>
+      <div class="row">
+        <label>Entry
+          <input id="entry" type="number" inputmode="decimal" step="any" placeholder="47700">
+        </label>
+        <button type="button" class="btn ghost mini" id="useLive">Live price</button>
+      </div>
+      <label>Stop loss
+        <input id="stop" type="number" inputmode="decimal" step="any" placeholder="48200">
+      </label>
+      <label>Take profit (optional)
+        <input id="tp" type="number" inputmode="decimal" step="any" placeholder="46800">
+      </label>
+    </div>
+    <p class="muted" id="liveMsg" style="font-size:12px;margin-top:10px" hidden></p>
+  </section>
+
+  <section>
+    <h2>Your position</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="dir" id="dir">—</div>
+        <div class="big" id="size">—</div>
+        <div class="muted" id="sizeSub" style="font-size:13px"></div>
+      </div>
+      <div class="card">
+        <table class="out"><tbody id="out"></tbody></table>
+      </div>
+    </div>
+    <div id="alerts" style="display:grid;gap:8px;margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>Targets in R</h2>
+    <p class="note">Where your partial and final targets sit for this stop. My rule: partial at 1.5R, then stop to breakeven.</p>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Target</th><th class="num">Price</th><th class="num">Profit ($)</th></tr></thead>
+        <tbody id="rtab"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Gold lots assume 1 standard lot = 100 oz. Check your broker's contract size, because some use different sizes. This is a tool, not financial advice.</p>
+    <p>@wstradez · The Lock in Cave · <a href="https://t.me/beasttrader03" target="_blank" rel="noopener">Become a beast →</a></p>
+  </footer>
+</div>
+<script src="assets/live.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const ids = ["asset","acct","risk","entry","stop","tp"];
+  let mode = "pct";
+  const store = { get(){ try { return JSON.parse(localStorage.getItem("lic-calc") || "{}"); } catch(e){ return {}; } },
+                  set(v){ try { localStorage.setItem("lic-calc", JSON.stringify(v)); } catch(e){} } };
+  const saved = store.get();
+  ids.forEach(id => { if (saved[id] != null && id !== "entry" && id !== "stop" && id !== "tp") $(id).value = saved[id]; });
+  if (saved.mode) mode = saved.mode;
+
+  const money = v => "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const px = (v, a) => v.toLocaleString("en-US", {maximumFractionDigits: a === "BTC" ? 1 : 2});
+  const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  function setMode(m){
+    mode = m;
+    $("mPct").setAttribute("aria-pressed", m === "pct"); $("mUsd").setAttribute("aria-pressed", m === "usd");
+    $("riskLbl").firstChild.textContent = m === "pct" ? "Risk (%)" : "Risk ($)";
+    $("risk").placeholder = m === "pct" ? "1" : "100";
+    calc();
+  }
+  $("mPct").onclick = () => setMode("pct");
+  $("mUsd").onclick = () => setMode("usd");
+
+  function row(k, v){ const tr = el("tr"); tr.append(el("td",null,k), el("td","num",v)); $("out").append(tr); }
+  function alert(txt, ok){ $("alerts").append(el("p","alert" + (ok ? " ok" : ""), txt)); }
+
+  function calc(){
+    const v = {}; ids.forEach(id => v[id] = $(id).value);
+    store.set({...v, mode});
+    const a = v.asset, acct = +v.acct, r = +v.risk, e = +v.entry, s = +v.stop, t = +v.tp;
+    $("out").replaceChildren(); $("rtab").replaceChildren(); $("alerts").replaceChildren();
+    $("dir").textContent = "—"; $("dir").className = "dir"; $("size").textContent = "—"; $("sizeSub").textContent = "";
+    const riskUsd = mode === "pct" ? acct * r / 100 : r;
+    if (!(riskUsd > 0) || !(e > 0) || !(s > 0)) { $("sizeSub").textContent = "Fill in account, risk, entry and stop."; return; }
+    if (e === s) { alert("Entry and stop can't be the same price."); return; }
+    const long = s < e, dist = Math.abs(e - s), units = riskUsd / dist, value = units * e;
+
+    $("dir").textContent = long ? "Long" : "Short"; $("dir").className = "dir " + (long ? "up" : "down");
+    if (a === "BTC") { $("size").textContent = units.toFixed(4) + " BTC"; $("sizeSub").textContent = "Position value " + money(value); }
+    else if (a === "Gold") { $("size").textContent = (units / 100).toFixed(2) + " lots"; $("sizeSub").textContent = units.toFixed(1) + " oz · position value " + money(value); }
+    else { $("size").textContent = units.toLocaleString("en-US", {maximumFractionDigits: 4}) + " units"; $("sizeSub").textContent = "Position value " + money(value); }
+
+    row("Money at risk", money(riskUsd));
+    if (acct > 0) row("Risk of account", (riskUsd / acct * 100).toFixed(2) + "%");
+    row("Stop distance", px(dist, a) + " (" + (dist / e * 100).toFixed(2) + "%)");
+    if (acct > 0) row("Leverage needed", (value / acct).toFixed(1) + "x");
+    if (t > 0) {
+      const good = long ? t > e : t < e;
+      if (!good) alert("Your take profit is on the wrong side of your entry for a " + (long ? "long" : "short") + ".");
+      else { const rr = Math.abs(t - e) / dist; row("Risk : reward", "1 : " + rr.toFixed(2)); row("Profit at target", money(rr * riskUsd));
+             if (rr < 2) alert("R:R is under 1:2. My checklist needs at least 1:2, so this one is a skip."); else alert("R:R is 1:" + rr.toFixed(2) + ". Meets the 1:2 minimum.", true); }
+    }
+    if (acct > 0 && riskUsd / acct > 0.02) alert("You're risking more than 2% of your account on one trade. One bad day will hurt.");
+
+    [1, 1.5, 2, 3].forEach(m => {
+      const p = long ? e + dist * m : e - dist * m, tr = el("tr");
+      tr.append(el("td",null, m + "R" + (m === 1.5 ? " (partial)" : "")), el("td","num", px(p, a)), el("td","num up", money(riskUsd * m)));
+      $("rtab").append(tr);
+    });
+  }
+
+  ids.forEach(id => $(id).addEventListener("input", calc));
+  $("asset").addEventListener("change", calc);
+
+  $("useLive").onclick = async () => {
+    const a = $("asset").value, m = $("liveMsg");
+    m.hidden = false; m.textContent = "Getting live price…";
+    const p = a === "Other" ? null : await livePrice(a);
+    if (p) { $("entry").value = a === "BTC" ? p.toFixed(1) : p.toFixed(2); m.textContent = "Live " + (a === "BTC" ? "Bitcoin" : "gold") + " price filled in."; calc(); }
+    else m.textContent = "Couldn't get a live price right now. Type your entry in.";
+  };
+
+  setMode(mode);
+})();
+</script>
+</body></html>

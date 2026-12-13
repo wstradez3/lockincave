@@ -1,0 +1,9 @@
+{
+  "note": "Every call goes in, right or wrong. Graded against the target and invalidation posted at the time.",
+  "calls": [
+    { "date": "2026-12-13", "asset": "Gold", "call": "Bullish above 3,660. Likely goes up to 3,900 first to build liquidity.", "target": "3,900", "invalidation": "Break and close below 3,660 (4H trend line)", "result": "open", "note": "" },
+    { "date": "2026-12-13", "asset": "Bitcoin", "call": "Range 45,800–49,000. Expect price to go over 49,000 this week.", "target": "Above 49,000", "invalidation": "Loses 46,000 and doesn't reclaim it (then 43,000 is the target)", "result": "open", "note": "" },
+    { "date": "2026-12-09", "asset": "Gold", "call": "FOMC: a pump into 3,820 and a 15m close back below = bearish, back to range support.", "target": "Support 3,748–3,758", "invalidation": "Holding above 3,820", "result": "played", "note": "Spiked to ~3,850 on 10 Dec, closed back below 3,820 and dropped to ~3,640 by 11 Dec." },
+    { "date": "2026-12-08", "asset": "Bitcoin", "call": "FOMC short: rejection at 48,500, adding at 49,000.", "target": "42,000", "invalidation": "4H hold above 48,500", "result": "invalidated", "note": "Price held above 48,500 on the 4H on 9–10 Dec and ran to ~51,700 (the deviation) before rotating back down to ~45,800." }
+  ]
+}

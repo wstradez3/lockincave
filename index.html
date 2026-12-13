@@ -46,6 +46,7 @@
   .tg{display:inline-block;margin-top:14px;padding:10px 20px;border-radius:999px;background:#229ED9;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
   .tg-sub{font-size:12px;font-weight:500;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
   .tg:hover{filter:brightness(1.1)}
+  .warn{color:var(--warn)}
   [hidden]{display:none!important}
   .mental{border-left:3px solid var(--warn);padding:4px 0 4px 16px}
   .mental p{font-family:var(--display);font-size:clamp(18px,3vw,22px);margin:6px 0 0;line-height:1.35}
@@ -60,11 +61,12 @@
 <body>
 
 <!-- ============ DAILY UPDATE: edit only this block ============ -->
+<script src="assets/live.js"></script>
 <script>document.write('<script src="data/daily.js?v='+Date.now()+'"><\/script>')</script>
 <!-- ============ END DAILY UPDATE ============ -->
 
 <div class="wrap">
-  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Today</a><a href="mental.html">Mental Room</a><a href="scalping.html">Scalping Lab</a><a href="day-trading.html">Day Trading</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Today</a><a href="record.html">Track Record</a><a href="calculator.html">Risk Calculator</a><a href="mental.html">Mental Room</a><a href="scalping.html">Scalping Lab</a><a href="day-trading.html">Day Trading</a></nav>
   <header>
     <div class="kicker">@wstradez · Daily market sheet</div>
     <h1>The Lock in Cave</h1>
@@ -179,14 +181,27 @@
   Object.entries(D.levels).forEach(([asset, rows]) => {
     const c = el("div","card"); c.append(el("div","asset",asset));
     const wrap = el("div","scroll"), t = el("table"), tb = el("tbody");
-    t.innerHTML = "<thead><tr><th>Level</th><th>Role</th><th class='num'>Price</th></tr></thead>";
+    t.innerHTML = "<thead><tr><th>Level</th><th>Role</th><th class='num'>Price</th><th class='num'>From live</th></tr></thead>";
+    const live = el("div","lnote","Live price loading…"); c.append(live);
+    const dists = [];
     rows.slice().sort((a,b)=>b.price-a.price).forEach(r => {
       const tr = el("tr"), td1 = el("td");
       td1.append(el("div",null,r.level), el("div","lnote",r.note));
       const td2 = el("td"); td2.append(el("span","role "+roleCls(r.role), r.role));
-      tr.append(td1, td2, el("td","num",fmt(r.price))); tb.append(tr);
+      const td4 = el("td","num lnote","—"); dists.push([td4, r.price]);
+      tr.append(td1, td2, el("td","num",fmt(r.price)), td4); tb.append(tr);
     });
     t.append(tb); wrap.append(t); c.append(wrap); L.append(c);
+    if (window.livePrice) livePrice(asset).then(p => {
+      if (!p) { live.textContent = "Live price unavailable right now."; return; }
+      live.textContent = "Live: " + p.toLocaleString("en-US", {maximumFractionDigits: p < 10000 ? 2 : 0});
+      dists.forEach(([td, lv]) => {
+        const d = (lv - p) / p * 100;
+        td.textContent = (d > 0 ? "+" : "") + d.toFixed(2) + "%";
+        td.className = "num lnote " + (Math.abs(d) < 0.3 ? "warn" : "");
+        if (Math.abs(d) < 0.3) td.textContent += " · at level";
+      });
+    });
   });
 
   const N = document.getElementById("news");

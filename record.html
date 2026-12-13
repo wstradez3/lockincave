@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Record · The Lock in Cave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .res{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .res.played{color:var(--up)} .res.invalidated{color:var(--down)} .res.not_triggered{color:var(--muted)} .res.open{color:var(--warn)}
+  .lnote{color:var(--muted);font-size:12px;margin-top:4px}
+  .live{font-size:12px;color:var(--muted);margin-top:4px}
+  td.call{min-width:220px}
+</style>
+</head><body><div class="wrap">
+<nav class="nav" aria-label="Sections"><a href="index.html">Today</a><a href="record.html" aria-current="page">Track Record</a><a href="calculator.html">Risk Calculator</a><a href="mental.html">Mental Room</a><a href="scalping.html">Scalping Lab</a><a href="day-trading.html">Day Trading</a></nav>
+  <header>
+    <div class="kicker">The Lock in Cave</div>
+    <h1>Track Record</h1>
+    <p class="sub">Every call I post goes in here, right or wrong. Each one is graded against the target and invalidation I gave at the time. No deleting the ones that didn't work.</p>
+  </header>
+
+  <section>
+    <h2>Results</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section>
+    <h2>How calls are graded</h2>
+    <div class="card">
+      <ul class="list">
+        <li><span class="res played">Played out</span> The target was hit before the invalidation.</li>
+        <li><span class="res invalidated">Invalidated</span> The invalidation was hit first.</li>
+        <li><span class="res not_triggered">Didn't trigger</span> Price never reached the level, so there was no trade.</li>
+        <li><span class="res open">Open</span> Still in play.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>All calls</h2>
+    <p class="note">Newest first. Live prices shown for open calls.</p>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Call</th><th>Target</th><th>Invalidation</th><th>Result</th></tr></thead>
+        <tbody id="calls"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Analysis and education, not signals or financial advice. Past calls don't guarantee future ones. Trade your own plan and manage your risk.</p>
+    <p>@wstradez · The Lock in Cave · <a href="https://t.me/beasttrader03" target="_blank" rel="noopener">Become a beast →</a></p>
+  </footer>
+</div>
+<script src="assets/live.js"></script>
+<script>
+(async function(){
+  const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const label = {played:"Played out", invalidated:"Invalidated", not_triggered:"Didn't trigger", open:"Open"};
+  let data;
+  try { data = await (await fetch("data/calls.json", {cache:"no-store"})).json(); } catch (e) { data = {calls:[]}; }
+  const calls = (data.calls || []).slice().sort((a,b) => b.date.localeCompare(a.date));
+
+  const n = k => calls.filter(c => c.result === k).length;
+  const graded = n("played") + n("invalidated");
+  const S = document.getElementById("stats");
+  [["Calls posted", calls.length], ["Played out", n("played")], ["Invalidated", n("invalidated")],
+   ["Hit rate", graded ? Math.round(n("played") / graded * 100) + "%" : "—"], ["Open", n("open")]]
+  .forEach(([l, v]) => { const s = el("div","stat"); s.append(el("div","v",String(v)), el("div","l",l)); S.append(s); });
+
+  const T = document.getElementById("calls");
+  const fmtDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
+  for (const c of calls) {
+    const tr = el("tr");
+    const tdC = el("td","call"); tdC.append(el("div",null,c.asset + ": " + c.call));
+    if (c.note) tdC.append(el("div","lnote",c.note));
+    if (c.result === "open") {
+      const live = el("div","live"); tdC.append(live);
+      livePrice(c.asset).then(p => { if (p) live.textContent = "Live: " + p.toLocaleString("en-US", {maximumFractionDigits: p < 10000 ? 2 : 0}); });
+    }
+    const tdR = el("td"); tdR.append(el("span","res " + c.result, label[c.result] || c.result));
+    tr.append(el("td",null,fmtDate(c.date)), tdC, el("td",null,c.target), el("td",null,c.invalidation), tdR);
+    T.append(tr);
+  }
+})();
+</script>
+</body></html>
