@@ -2,6 +2,15 @@
   "note": "Every call goes in, right or wrong. Graded against the target and invalidation posted at the time.",
   "calls": [
     {
+      "date": "2026-12-16",
+      "asset": "Bitcoin",
+      "call": "Bearish sequence of lower highs and lower lows. Looking for shorts on a reaction from the 0.618 at 44,700.",
+      "target": "Back to the lows (~43,900)",
+      "invalidation": "Above the last lower high at 45,220",
+      "result": "open",
+      "note": ""
+    },
+    {
       "date": "2026-12-14",
       "asset": "Bitcoin",
       "call": "Intraday short from the 47,800–48,000 supply. Bias stays short below 48,000.",
@@ -34,8 +43,8 @@
       "call": "Range 45,800–49,000. Expect price to go over 49,000 this week.",
       "target": "Above 49,000",
       "invalidation": "Loses 46,000 and doesn't reclaim it (then 43,000 is the target)",
-      "result": "open",
-      "note": ""
+      "result": "invalidated",
+      "note": "Lost 46,000 on 15 Dec. The bounce stalled at ~45,900 and price kept falling to ~43,900 on 16 Dec."
     },
     {
       "date": "2026-12-09",
