@@ -1,13 +1,13 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Wednesday, 16 December 2026",
-  updated: "12:30 Dubai time",
+  date: "Monday, 21 December 2026",
+  updated: "12:10 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Play the range, not the middle. Let the hourly close decide, not your bias.",
+  mental: "Context first, then the trade. Know where you are before you click.",
   focus: [
-    { asset: "Bitcoin", bias: "Bearish below 45,220",
-      read: "Chart of the day: a clean bearish sequence of lower highs and lower lows. That's all you need to know. Waiting for a reaction from the 0.618 retracement at 44,700 to look for possible shorts.",
-      flip: "Price back above the last lower high at 45,220 breaks the bearish sequence.",
+    { asset: "Bitcoin", bias: "Bearish below 46,400",
+      read: "Price pushed towards 47.4k over the weekend but opened the week back near 46.4k, which is a strong resistance right now. Short term, looking for price to reject from this area and form a low, likely today or tomorrow. Once that low is in, I'll start looking for longs.",
+      flip: "Today: below 46,400 = shorts only. Once a low forms (today/tomorrow), the focus switches to longs.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Bullish above 3,660",
       read: "Looking more bullish than Bitcoin. The trend line is holding price on the 4H. More likely outcome: price goes up first to 3,900 to build liquidity. A rejection there marks a high at 3,900, under the higher-timeframe resistance.",
@@ -16,12 +16,8 @@ window.DAILY = {
   ],
   levels: {
     "Bitcoin": [
-      { level: "High (15 Dec)", price: 45908, role: "Resistance", note: "Top of the sequence." },
-      { level: "Last lower high", price: 45220, role: "Bias line", note: "Below = bearish. Above = sequence broken." },
-      { level: "0.786 retracement", price: 44936, role: "Resistance", note: "" },
-      { level: "0.618 retracement", price: 44713, role: "Resistance", note: "Watching for a reaction here to short." },
-      { level: "Lower low", price: 43892, role: "Target", note: "Last low of the sequence." },
-      { level: "Demand zone (43,640–43,800)", price: 43800, role: "Support", note: "" }
+      { level: "Weekend high", price: 47400, role: "Resistance", note: "Where price got to over the weekend." },
+      { level: "Resistance / weekly open area", price: 46400, role: "Bias line", note: "Below = shorts today." }
     ],
     "Gold": [
       { level: "Higher-timeframe resistance (3,925–4,000)", price: 3925, role: "Resistance", note: "Upper side resistance." },
