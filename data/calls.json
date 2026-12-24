@@ -2,6 +2,15 @@
   "note": "Every call goes in, right or wrong. Graded against the target and invalidation posted at the time.",
   "calls": [
     {
+      "date": "2026-12-24",
+      "asset": "Bitcoin",
+      "call": "Bullish. Longs from the 47,500 support, expecting consolidation between 47,500 and 48,000 before a push higher.",
+      "target": "Push above 48,000",
+      "invalidation": "Losing 47,500",
+      "result": "open",
+      "note": ""
+    },
+    {
       "date": "2026-12-21",
       "asset": "Bitcoin",
       "call": "Shorts below 46,400 today. Expecting a low to form today or tomorrow, then looking for longs.",

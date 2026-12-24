@@ -1,13 +1,13 @@
 // DAILY UPDATE: edit only this file
 window.DAILY = {
-  date: "Monday, 21 December 2026",
-  updated: "12:10 Dubai time",
+  date: "Thursday, 24 December 2026",
+  updated: "13:25 Dubai time",
   telegram: "https://t.me/beasttrader03",
-  mental: "Context first, then the trade. Know where you are before you click.",
+  mental: "Review your losses, understand what went wrong, and come back sharper.",
   focus: [
-    { asset: "Bitcoin", bias: "Bearish below 46,400",
-      read: "Price pushed towards 47.4k over the weekend but opened the week back near 46.4k, which is a strong resistance right now. Short term, looking for price to reject from this area and form a low, likely today or tomorrow. Once that low is in, I'll start looking for longs.",
-      flip: "Today: below 46,400 = shorts only. Once a low forms (today/tomorrow), the focus switches to longs.",
+    { asset: "Bitcoin", bias: "Bullish above 47,500",
+      read: "Price is very bullish short term. We reclaimed 47.4k, the level I was highlighting before. Now looking for longs: 47,500 is huge support. Expecting consolidation between 47,500 and 48,000 before a push to the upside.",
+      flip: "Losing 47,500 cancels the long idea.",
       chart: "https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" },
     { asset: "Gold", bias: "Bullish above 3,660",
       read: "Looking more bullish than Bitcoin. The trend line is holding price on the 4H. More likely outcome: price goes up first to 3,900 to build liquidity. A rejection there marks a high at 3,900, under the higher-timeframe resistance.",
@@ -16,8 +16,9 @@ window.DAILY = {
   ],
   levels: {
     "Bitcoin": [
-      { level: "Weekend high", price: 47400, role: "Resistance", note: "Where price got to over the weekend." },
-      { level: "Resistance / weekly open area", price: 46400, role: "Bias line", note: "Below = shorts today." }
+      { level: "Top of consolidation", price: 48000, role: "Resistance", note: "Expecting a range between 47,500 and 48,000 before the push." },
+      { level: "Huge support", price: 47500, role: "Bias line", note: "Longs from here. Losing it cancels the idea." },
+      { level: "Reclaimed level", price: 47400, role: "Support", note: "The level highlighted before, now reclaimed." }
     ],
     "Gold": [
       { level: "Higher-timeframe resistance (3,925–4,000)", price: 3925, role: "Resistance", note: "Upper side resistance." },
